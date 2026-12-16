@@ -37,8 +37,13 @@ class AfterUninstall
         foreach ([
             'betterColumnsEnabled',
             'betterColumnsAdminEnabled',
+            'betterColumnsBottomPanelEnabled',
             'betterColumnsAllEntities',
             'betterColumnsEntityList',
+            'betterColumnsActive',
+            'betterColumnsActiveUserEditable',
+            'betterColumnsScrollHints',
+            'betterColumnsScrollHintsUserEditable',
         ] as $name) {
             $configWriter->remove($name);
         }

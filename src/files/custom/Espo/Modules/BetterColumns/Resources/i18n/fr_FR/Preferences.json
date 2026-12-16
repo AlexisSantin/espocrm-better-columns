@@ -1,0 +1,10 @@
+{
+    "fields": {
+        "betterColumnsActive": "Gérer les colonnes des listes",
+        "betterColumnsScrollHints": "Signaler les colonnes cachées des listes larges"
+    },
+    "tooltips": {
+        "betterColumnsActive": "Les colonnes des listes activées se redimensionnent, se déplacent, s’épinglent et se masquent. Désactivé, les listes gardent les colonnes d’EspoCRM. Tant que vous ne le changez pas, ce réglage suit celui de l’administrateur.",
+        "betterColumnsScrollHints": "Sur une liste large, un bord estompé signale les colonnes cachées de chaque côté et une barre de défilement reste en bas de l’écran. Désactivé, la liste garde la barre de défilement native sous le tableau. Tant que vous ne le changez pas, ce réglage suit celui de l’administrateur."
+    }
+}

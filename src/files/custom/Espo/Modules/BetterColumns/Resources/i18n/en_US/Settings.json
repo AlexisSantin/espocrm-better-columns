@@ -1,19 +1,28 @@
 {
     "labels": {
-        "Column Management": "Column Management"
+        "Column Management": "Column Management",
+        "Options": "Options"
     },
     "fields": {
         "betterColumnsEnabled": "Enable enhanced column management",
         "betterColumnsAdminEnabled": "Enable in Administration",
         "betterColumnsBottomPanelEnabled": "Enable in bottom panels",
         "betterColumnsAllEntities": "Enable for all entities",
-        "betterColumnsEntityList": "Enabled entities"
+        "betterColumnsEntityList": "Enabled entities",
+        "betterColumnsActive": "Manage columns in lists",
+        "betterColumnsActiveUserEditable": "Users can change it",
+        "betterColumnsScrollHints": "Show the hidden columns of wide lists",
+        "betterColumnsScrollHintsUserEditable": "Users can change it"
     },
     "tooltips": {
-        "betterColumnsEnabled": "Globally enables or disables Better Columns.",
+        "betterColumnsEnabled": "Globally enables or disables Better Columns. When off, the Better Columns options also leave the users' Preferences.",
         "betterColumnsAdminEnabled": "Enables or disables Better Columns in all Administration lists.",
         "betterColumnsBottomPanelEnabled": "Enables or disables Better Columns in relationship lists shown in bottom panels, such as Target Lists on a record. Disabled by default, so these lists keep the native EspoCRM columns.",
         "betterColumnsAllEntities": "Makes enhanced column resizing and reordering available for every compatible entity.",
-        "betterColumnsEntityList": "Entities where enhanced column management is available when the all-entities option is disabled."
+        "betterColumnsEntityList": "Entities where enhanced column management is available when the all-entities option is disabled.",
+        "betterColumnsActive": "Columns of the enabled lists can be resized, moved, pinned and hidden. When off, lists keep EspoCRM's own columns. This value applies to every user who has not chosen another one.",
+        "betterColumnsActiveUserEditable": "Shows the option in each user's Preferences (User Interface). A user who has not chosen follows your value, even after you change it. When unticked, your value applies to everyone.",
+        "betterColumnsScrollHints": "On wide lists, a fading edge shows the columns hidden on each side and a scrollbar stays at the bottom of the screen. When off, wide lists keep the native scrollbar under the table. This value applies to every user who has not chosen another one.",
+        "betterColumnsScrollHintsUserEditable": "Shows the option in each user's Preferences (User Interface). A user who has not chosen follows your value, even after you change it. When unticked, your value applies to everyone."
     }
 }

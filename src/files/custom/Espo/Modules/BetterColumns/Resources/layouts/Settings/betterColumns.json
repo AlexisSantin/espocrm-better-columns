@@ -33,5 +33,27 @@
                 false
             ]
         ]
+    },
+    {
+        "name": "betterColumnsOptions",
+        "label": "Options",
+        "rows": [
+            [
+                {
+                    "name": "betterColumnsActive"
+                },
+                {
+                    "name": "betterColumnsActiveUserEditable"
+                }
+            ],
+            [
+                {
+                    "name": "betterColumnsScrollHints"
+                },
+                {
+                    "name": "betterColumnsScrollHintsUserEditable"
+                }
+            ]
+        ]
     }
 ]

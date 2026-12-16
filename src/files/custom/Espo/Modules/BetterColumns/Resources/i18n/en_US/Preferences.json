@@ -1,0 +1,10 @@
+{
+    "fields": {
+        "betterColumnsActive": "Manage columns in lists",
+        "betterColumnsScrollHints": "Show the hidden columns of wide lists"
+    },
+    "tooltips": {
+        "betterColumnsActive": "Columns of the enabled lists can be resized, moved, pinned and hidden. When off, lists keep EspoCRM's own columns. Until you change it, this follows the administrator's setting.",
+        "betterColumnsScrollHints": "On wide lists, a fading edge shows the columns hidden on each side and a scrollbar stays at the bottom of the screen. When off, wide lists keep the native scrollbar under the table. Until you change it, this follows the administrator's setting."
+    }
+}

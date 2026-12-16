@@ -25,6 +25,26 @@
             "translation": "Global.scopeNamesPlural",
             "view": "better-columns:views/fields/entity-list",
             "tooltip": true
+        },
+        "betterColumnsActive": {
+            "type": "bool",
+            "default": true,
+            "tooltip": true
+        },
+        "betterColumnsActiveUserEditable": {
+            "type": "bool",
+            "default": true,
+            "tooltip": true
+        },
+        "betterColumnsScrollHints": {
+            "type": "bool",
+            "default": true,
+            "tooltip": true
+        },
+        "betterColumnsScrollHintsUserEditable": {
+            "type": "bool",
+            "default": true,
+            "tooltip": true
         }
     }
 }

@@ -1,0 +1,14 @@
+{
+    "fields": {
+        "betterColumnsActive": {
+            "type": "bool",
+            "view": "better-columns:views/preferences/fields/bool-option",
+            "tooltip": true
+        },
+        "betterColumnsScrollHints": {
+            "type": "bool",
+            "view": "better-columns:views/preferences/fields/bool-option",
+            "tooltip": true
+        }
+    }
+}

@@ -20,6 +20,23 @@
  ************************************************************************/
 
 import SettingsEditRecordView from 'views/settings/record/edit';
+import {
+    ENABLED,
+    OPTION_LIST,
+    getDefaultSettings,
+    userEditableParam,
+} from 'better-columns:utils/options';
+
+const VISIBLE_WHEN_ENABLED = {
+    visible: {
+        conditionGroup: [
+            {
+                attribute: ENABLED,
+                type: 'isTrue',
+            },
+        ],
+    },
+};
 
 export default class BetterColumnsSettingsView
     extends SettingsEditRecordView {
@@ -94,6 +111,24 @@ export default class BetterColumnsSettingsView
 
         if (this.model.get('betterColumnsEntityList') == null) {
             this.model.set('betterColumnsEntityList', []);
+        }
+
+        // Options never saved yet show the values that apply; they show while the extension is on.
+        for (const [name, value] of Object.entries(getDefaultSettings())) {
+            if (typeof this.model.get(name) !== typeof value) {
+                this.model.set(name, value);
+            }
+        }
+
+        this.dynamicLogicDefs = {
+            ...this.dynamicLogicDefs,
+            fields: {...this.dynamicLogicDefs.fields},
+            panels: {betterColumnsOptions: VISIBLE_WHEN_ENABLED},
+        };
+
+        for (const name of OPTION_LIST) {
+            this.dynamicLogicDefs.fields[name] = VISIBLE_WHEN_ENABLED;
+            this.dynamicLogicDefs.fields[userEditableParam(name)] = VISIBLE_WHEN_ENABLED;
         }
 
         super.setup();

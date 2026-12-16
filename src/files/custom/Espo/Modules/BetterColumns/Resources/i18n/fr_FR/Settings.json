@@ -1,19 +1,28 @@
 {
     "labels": {
-        "Column Management": "Gestion des colonnes"
+        "Column Management": "Gestion des colonnes",
+        "Options": "Options"
     },
     "fields": {
         "betterColumnsEnabled": "Activer la gestion avancée des colonnes",
         "betterColumnsAdminEnabled": "Activer dans l’administration",
         "betterColumnsBottomPanelEnabled": "Activer dans les panneaux du bas",
         "betterColumnsAllEntities": "Activer pour toutes les entités",
-        "betterColumnsEntityList": "Entités activées"
+        "betterColumnsEntityList": "Entités activées",
+        "betterColumnsActive": "Gérer les colonnes des listes",
+        "betterColumnsActiveUserEditable": "Modifiable par les utilisateurs",
+        "betterColumnsScrollHints": "Signaler les colonnes cachées des listes larges",
+        "betterColumnsScrollHintsUserEditable": "Modifiable par les utilisateurs"
     },
     "tooltips": {
-        "betterColumnsEnabled": "Active ou désactive globalement Better Columns.",
+        "betterColumnsEnabled": "Active ou désactive globalement Better Columns. Désactivé, les options de Better Columns disparaissent aussi des Préférences des utilisateurs.",
         "betterColumnsAdminEnabled": "Active ou désactive Better Columns dans toutes les listes de l’administration.",
         "betterColumnsBottomPanelEnabled": "Active ou désactive Better Columns dans les listes liées affichées en bas d’une fiche, comme les Target Lists. Désactivé par défaut : ces listes gardent les colonnes natives d’EspoCRM.",
         "betterColumnsAllEntities": "Rend le redimensionnement et le déplacement avancés disponibles pour toutes les entités compatibles.",
-        "betterColumnsEntityList": "Entités pour lesquelles la gestion avancée des colonnes est disponible lorsque l’option toutes les entités est désactivée."
+        "betterColumnsEntityList": "Entités pour lesquelles la gestion avancée des colonnes est disponible lorsque l’option toutes les entités est désactivée.",
+        "betterColumnsActive": "Les colonnes des listes activées se redimensionnent, se déplacent, s’épinglent et se masquent. Désactivé, les listes gardent les colonnes d’EspoCRM. Cette valeur s’applique à tous les utilisateurs qui n’en ont pas choisi une autre.",
+        "betterColumnsActiveUserEditable": "Affiche l’option dans les Préférences de chaque utilisateur (Interface utilisateur). Un utilisateur qui n’a pas choisi suit votre valeur, même après un changement. Décoché, votre valeur s’applique à tout le monde.",
+        "betterColumnsScrollHints": "Sur une liste large, un bord estompé signale les colonnes cachées de chaque côté et une barre de défilement reste en bas de l’écran. Désactivé, la liste garde la barre de défilement native sous le tableau. Cette valeur s’applique à tous les utilisateurs qui n’en ont pas choisi une autre.",
+        "betterColumnsScrollHintsUserEditable": "Affiche l’option dans les Préférences de chaque utilisateur (Interface utilisateur). Un utilisateur qui n’a pas choisi suit votre valeur, même après un changement. Décoché, votre valeur s’applique à tout le monde."
     }
 }

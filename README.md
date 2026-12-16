@@ -5,7 +5,7 @@ auto-fit, one-click fit for all columns, column reordering, column pinning,
 column hiding, visible horizontal scrolling, persistent personal layouts, and
 reset controls for column order, widths, pins and visibility.
 
-Current version: **1.5.0** · [Download the latest release](https://github.com/AlexisSantin/espocrm-better-columns/releases/latest)
+Current version: **1.6.0** · [Download the latest release](https://github.com/AlexisSantin/espocrm-better-columns/releases/latest)
 
 ![Better Columns demo: resize, fit, reorder, pin, hide and reset columns](docs/screenshots/smart-columns.gif)
 
@@ -235,9 +235,10 @@ After installation, open:
 
 ![Better Columns administration settings](docs/screenshots/administration-settings.png)
 
-The page provides five settings:
+The **Column Management** panel sets where Better Columns works:
 
-- **Enable enhanced column management** — global on/off switch.
+- **Enable enhanced column management** — global on/off switch. When off,
+  the options below also leave the users' Preferences.
 - **Enable in Administration** — enables Better Columns in Administration
   lists independently from regular record lists. It remains subject to entity
   compatibility and ACL.
@@ -268,6 +269,36 @@ The settings are stored under these EspoCRM configuration keys:
 | Enable for all entities | `betterColumnsAllEntities` | `true` |
 | Enabled entities | `betterColumnsEntityList` | `[]` |
 
+### Options for each user
+
+The **Options** panel, shown while Better Columns is enabled, gives each
+option a value for everyone and a **Users can change it** box:
+
+| Option | When off |
+| --- | --- |
+| **Manage columns in lists** | Lists keep EspoCRM's own columns, with the native Column Resize toggle |
+| **Show the hidden columns of wide lists** | Wide lists keep the native scrollbar under the table, with no fading edges |
+
+Both options are on by default, which is how Better Columns behaved before
+1.6.0.
+
+Users find the options they may change in **Preferences → User Interface**,
+below the theme. A user follows the administrator's value until they choose
+another one: only a choice that differs from that value is stored, so a later
+change by the administrator reaches everyone who had not chosen otherwise.
+When **Users can change it** is unticked, the administrator's value applies
+to everyone and the option leaves Preferences.
+
+| Setting | Key | Default |
+| --- | --- | --- |
+| Manage columns in lists | `betterColumnsActive` | `true` |
+| Users can change it | `betterColumnsActiveUserEditable` | `true` |
+| Show the hidden columns of wide lists | `betterColumnsScrollHints` | `true` |
+| Users can change it | `betterColumnsScrollHintsUserEditable` | `true` |
+
+A user's choices are stored in their EspoCRM preferences under the option
+keys (`betterColumnsActive`, `betterColumnsScrollHints`).
+
 ## Permissions and ACL
 
 The extension does not grant access to records, entities or fields.
@@ -288,7 +319,7 @@ read, update or delete CRM records through a custom API.
 
 ## Installation
 
-1. Download `better-columns-1.5.0.zip` from the
+1. Download `better-columns-1.6.0.zip` from the
   [latest GitHub release](https://github.com/AlexisSantin/espocrm-better-columns/releases/latest).
 2. In EspoCRM, open **Administration → Extensions**.
 3. Upload the ZIP file without extracting it.
@@ -302,11 +333,15 @@ read, update or delete CRM records through a custom API.
 Download a newer Better Columns ZIP and install it from
 **Administration → Extensions**. Personal browser widths and orders, as well
 as administration settings, are preserved between Better Columns releases.
+Upgrading to 1.6.0 adds the two options, both on, so nothing changes for
+users.
 
 ### Uninstall
 
 Uninstall the extension from **Administration → Extensions**. CRM records and
-administrator list layouts are never modified by the extension.
+administrator list layouts are never modified by the extension. Uninstalling
+removes the Better Columns settings; the users' own choices stay in their
+preferences and are used again if Better Columns is reinstalled.
 
 Local browser preferences may remain in site storage after uninstalling, but
 they are harmless and are ignored when the extension is absent.
@@ -317,7 +352,7 @@ they are harmless and are ignored when the extension is absent.
 - PHP `>= 8.3`
 - A modern desktop browser
 
-Version 1.5.0 has been developed and tested against EspoCRM 10.1.1.
+Version 1.6.0 has been developed and tested against EspoCRM 10.0.3 and 10.1.1.
 
 Resize handles are intentionally hidden on small mobile viewports, where
 horizontal touch scrolling has priority.
@@ -329,6 +364,8 @@ horizontal touch scrolling has priority.
 Check that:
 
 - Better Columns is enabled globally;
+- **Manage columns in lists** is on for the user (their Preferences, or the
+  administrator's value);
 - **Enable in Administration** is turned on when using an Administration
   list;
 - the current entity is enabled in the extension settings;

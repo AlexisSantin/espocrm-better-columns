@@ -114,7 +114,12 @@ export default class ListTableController {
         this.captureInitialWidths();
         this.buildColumnModel();
         this.layoutTable();
-        this.scrollHints.attach(this.listElement, table);
+
+        if (this.manager.showsScrollHints()) {
+            this.scrollHints.attach(this.listElement, table);
+        } else {
+            this.scrollHints.detach();
+        }
     }
 
     applyColumnOrder() {

@@ -38,8 +38,13 @@ class AfterInstall
         $defaultMap = [
             'betterColumnsEnabled' => true,
             'betterColumnsAdminEnabled' => false,
+            'betterColumnsBottomPanelEnabled' => false,
             'betterColumnsAllEntities' => true,
             'betterColumnsEntityList' => [],
+            'betterColumnsActive' => true,
+            'betterColumnsActiveUserEditable' => true,
+            'betterColumnsScrollHints' => true,
+            'betterColumnsScrollHintsUserEditable' => true,
         ];
         $hasChanges = false;
 

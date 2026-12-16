@@ -1,0 +1,8 @@
+{
+    "viewSetupHandlers": {
+        "record/edit": [
+            "__APPEND__",
+            "better-columns:handlers/preferences-edit"
+        ]
+    }
+}

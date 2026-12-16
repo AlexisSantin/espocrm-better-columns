@@ -29,6 +29,7 @@ import {
 import {getFieldMinimumWidth} from 'better-columns:utils/field-sizing';
 import isBetterColumnsEnabledForEntity from
     'better-columns:utils/configuration';
+import {ACTIVE, SCROLL_HINTS, isOn} from 'better-columns:utils/options';
 import ListTableController from
     'better-columns:controllers/list-table';
 
@@ -97,7 +98,8 @@ export default class ListColumnManager {
                 this.entityType,
                 isAdministration,
                 this.isInBottomPanel()
-            )
+            ) ||
+            !this.isOptionOn(ACTIVE)
         ) {
             return;
         }
@@ -115,6 +117,24 @@ export default class ListColumnManager {
         this.observeViewDom();
         this.tableController.attach();
         this.bindPersistentSettingsMenu();
+    }
+
+    /**
+     * Whether an option is on for the current user (see `utils/options.js`).
+     *
+     * @param {string} name
+     * @return {boolean}
+     */
+    isOptionOn(name) {
+        return isOn(this.view.getConfig(), this.view.getPreferences(), name);
+    }
+
+    /**
+     * @return {boolean} Whether wide lists show fading edges and the scrollbar at the bottom of
+     *     the screen; otherwise they keep the native scrollbar under the table.
+     */
+    showsScrollHints() {
+        return this.isOptionOn(SCROLL_HINTS);
     }
 
     /**

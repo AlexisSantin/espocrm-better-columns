@@ -3,7 +3,7 @@
         "Better Columns": "Better Columns"
     },
     "descriptions": {
-        "betterColumns": "Choose where enhanced column resizing and reordering are available."
+        "betterColumns": "Choose where enhanced column resizing and reordering are available, set its options and choose which ones users can change."
     },
     "keywords": {
         "betterColumns": "column,width,resize,reorder,entity,configuration"

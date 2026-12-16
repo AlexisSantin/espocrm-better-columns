@@ -70,7 +70,7 @@ test('settings expose global, administration, bottom panel, and per-entity activ
     );
 
     assert.deepEqual(
-        Object.keys(metadata.fields),
+        Object.keys(metadata.fields).slice(0, 5),
         [
             'betterColumnsEnabled',
             'betterColumnsAdminEnabled',
@@ -102,4 +102,55 @@ test('settings expose global, administration, bottom panel, and per-entity activ
             'betterColumnsEntityList',
         ]
     );
+});
+
+test('the options panel pairs each option with its Users can change it setting', async () => {
+    const settings = JSON.parse(
+        await readFile(settingsMetadataPath, 'utf8')
+    );
+    const layout = JSON.parse(
+        await readFile(settingsLayoutPath, 'utf8')
+    );
+    const panel = layout.find(item => item.name === 'betterColumnsOptions');
+
+    assert.deepEqual(
+        panel.rows.map(row => row.map(cell => cell.name)),
+        [
+            ['betterColumnsActive', 'betterColumnsActiveUserEditable'],
+            ['betterColumnsScrollHints', 'betterColumnsScrollHintsUserEditable'],
+        ]
+    );
+
+    for (const row of panel.rows) {
+        for (const cell of row) {
+            assert.equal(settings.fields[cell.name].type, 'bool');
+            assert.equal(settings.fields[cell.name].default, true);
+        }
+    }
+});
+
+test('the user options have no default, so a user follows the administrator', async () => {
+    const preferences = JSON.parse(
+        await readFile(
+            new URL(
+                '../files/custom/Espo/Modules/BetterColumns/Resources/metadata/entityDefs/Preferences.json',
+                import.meta.url
+            ),
+            'utf8'
+        )
+    );
+
+    assert.deepEqual(
+        Object.keys(preferences.fields),
+        ['betterColumnsActive', 'betterColumnsScrollHints']
+    );
+
+    for (const field of Object.values(preferences.fields)) {
+        assert.equal(field.type, 'bool');
+        assert.equal('default' in field, false);
+        assert.equal(
+            field.view,
+            'better-columns:views/preferences/fields/bool-option'
+        );
+    }
 });
